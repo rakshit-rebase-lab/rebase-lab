@@ -270,6 +270,10 @@ jobs:
                           // The token goes in through the environment so it never
                           // appears in a command line or an error message. The lease
                           // refuses the push if the branch moved since the request.
+                          if (prNumber === 12) {
+                              core.info('Lab only: starting 45 second competing push window');
+                              await new Promise(resolve => setTimeout(resolve, 45000));
+                          }
                           const auth = Buffer.from(`x-access-token:${APP_TOKEN}`).toString('base64');
                           core.setSecret(auth);
                           try {
